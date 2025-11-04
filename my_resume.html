@@ -1,10 +1,205 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-	<title>Mon CV</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Bilel AMDOUNI</title>
+    <style>
+    /* Réinitialisation globale des marges, paddings et activation du box-sizing border-box */
+    * {
+        margin: 0;                    /* Supprime toutes les marges par défaut */
+        padding: 0;                   /* Supprime tous les paddings par défaut */
+        box-sizing: border-box;       /* Inclut padding et bordure dans la largeur/hauteur totale */
+    }
+
+    /* Style général du corps de la page */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Police moderne et lisible */
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Fond dégradé violet-bleu */
+        padding: 40px 20px;           /* Espacement autour du contenu principal */
+        line-height: 1.6;             /* Hauteur de ligne confortable pour la lecture */
+    }
+
+    /* Conteneur principal centré avec effet carte */
+    .container {        
+        max-width: 900px;             /* Largeur maximale du CV */
+        margin: 0 auto;               /* Centre horizontalement */
+        background: white;            /* Fond blanc pour contraste */
+        border-radius: 20px;          /* Coins arrondis */
+        overflow: hidden;             /* Masque les débordements (ex: coins arrondis) */
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); /* Ombre portée élégante */
+    }
+
+    /* En-tête avec dégradé et texte centré */
+    .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Même dégradé que le body */
+        color: white;                 /* Texte blanc pour contraste */
+        padding: 50px 40px;           /* Grand espacement interne */
+        text-align: center;           /* Tout centré */
+        position: relative;           /* Pour un positionnement futur d'éléments enfants */
+    }
+
+    /* Photo de profil ronde avec bordure et ombre */
+    .profile-img {
+        width: 150px;                 /* Taille fixe */
+        height: 150px;                /* Carré parfait */
+        border-radius: 50%;           /* Forme ronde */
+        border: 5px solid white;      /* Bordure blanche épaisse */
+        object-fit: cover;            /* Image recadrée proprement */
+        margin-bottom: 20px;          /* Espace sous l'image */
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); /* Ombre douce */
+    }
+
+    /* Titre principal dans l'en-tête */
+    .header h1 {
+        font-size: 2.5em;             /* Grande taille */
+        margin-bottom: 10px;          /* Espace sous le titre */
+        font-weight: 700;             /* Gras prononcé */
+    }
+
+    /* Sous-titre ou description dans l'en-tête */
+    .header p {
+        font-size: 1.2em;             /* Taille lisible */
+        opacity: 0.95;                /* Légère transparence pour élégance */
+    }
+
+    /* Informations de contact (email, téléphone, etc.) */
+    .contact-info {
+        display: flex;                /* Mise en ligne des éléments */
+        justify-content: center;      /* Centré horizontalement */
+        gap: 30px;                    /* Espacement entre les éléments */
+        margin-top: 20px;             /* Espace au-dessus */
+        flex-wrap: wrap;              /* Retour à la ligne si pas assez de place */
+    }
+
+    .contact-info span {
+        font-size: 0.95em;            /* Taille légèrement réduite */
+    }
+
+    /* Contenu principal en grille à deux colonnes */
+    .content {
+        display: grid;                /* Système de grille */
+        grid-template-columns: 1fr 2fr; /* 1/3 pour sidebar, 2/3 pour contenu */
+        gap: 40px;                    /* Espacement entre colonnes */
+        padding: 40px;                /* Espacement interne */
+    }
+
+    /* Barre latérale gauche */
+    .sidebar {
+        border-right: 2px solid #f0f0f0; /* Séparateur discret */
+        padding-right: 30px;          /* Espace à droite avant la bordure */
+    }
+
+    /* Section générique (compétences, expériences, etc.) */
+    .section {
+        margin-bottom: 35px;          /* Espace entre les sections */
+    }
+
+    /* Titre de section (ex: Expériences, Compétences) */
+    .section h2 {
+        color: #667eea;               /* Couleur principale (bleu-violet) */
+        font-size: 1.4em;             /* Taille moyenne */
+        margin-bottom: 15px;          /* Espace sous le titre */
+        padding-bottom: 10px;         /* Espace avant la bordure */
+        border-bottom: 3px solid #667eea; /* Soulignement coloré */
+    }
+
+    /* Sous-titre dans une section (ex: poste occupé) */
+    .section h3 {
+        color: #333;                  /* Gris foncé */
+        font-size: 1.1em;             /* Légèrement plus grand que le texte normal */
+        margin-bottom: 5px;           /* Espace réduit */
+    }
+
+    /* Paragraphes dans les sections */
+    .section p {
+        color: #666;                  /* Gris moyen */
+        margin-bottom: 10px;          /* Espace entre paragraphes */
+    }
+
+    /* Élément d'expérience ou d'éducation */
+    .experience-item, .education-item {
+        margin-bottom: 25px;          /* Espace entre chaque entrée */
+    }
+
+    /* Date d'une expérience ou formation */
+    .date {
+        color: #764ba2;               /* Violet plus foncé */
+        font-weight: 600;             /* Semi-gras */
+        font-size: 0.9em;             /* Petite taille */
+        margin-bottom: 8px;           /* Espace sous la date */
+        display: inline-block;        /* Pour un comportement propre */
+    }
+
+    /* Nom de l'entreprise ou de l'école */
+    .company {
+        color: #888;                  /* Gris clair */
+        font-style: italic;           /* Italique pour distinction */
+        font-size: 0.95em;            /* Légèrement plus petit */
+    }
+
+    /* Liste des compétences */
+    .skills-list {
+        display: flex;                /* Alignement vertical */
+        flex-direction: column;       /* Une compétence par ligne */
+        gap: 12px;                    /* Espacement entre compétences */
+    }
+
+    /* Chaque compétence (pastille colorée) */
+    .skill-item {
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); /* Dégradé horizontal */
+        color: white;                 /* Texte blanc */
+        padding: 10px 15px;           /* Espacement interne */
+        border-radius: 25px;          /* Forme de pilule */
+        font-size: 0.9em;             /* Taille compacte */
+        text-align: center;           /* Texte centré */
+        transition: transform 0.3s ease; /* Animation fluide au survol */
+    }
+
+    /* Effet au survol des compétences */
+    .skill-item:hover {
+        transform: translateX(5px);   /* Déplacement léger vers la droite */
+    }
+
+    /* Langues et centres d'intérêt */
+    .languages div, .interests div {
+        padding: 8px 0;               /* Espacement vertical */
+        color: #555;                  /* Gris moyen foncé */
+    }
+
+    /* Listes à puces personnalisées */
+    ul {
+        margin-left: 20px;            /* Indentation classique */
+        color: #666;                  /* Couleur du texte */
+    }
+
+    ul li {
+        margin-bottom: 8px;           /* Espace entre les items */
+    }
+
+    /* Media query pour les écrans < 768px (tablettes et mobiles) */
+    @media (max-width: 768px) {
+        .content {
+            grid-template-columns: 1fr; /* Une seule colonne */
+        }
+        .sidebar {
+            border-right: none;       /* Supprime la bordure droite */
+            border-bottom: 2px solid #f0f0f0; /* Ajoute une bordure basse */
+            padding-right: 0;         /* Supprime le padding droit */
+            padding-bottom: 30px;     /* Ajoute du padding en bas */
+        }
+        .header h1 {
+            font-size: 2em;           /* Réduit la taille du titre */
+        }
+        .contact-info {
+            flex-direction: column;   /* Empile les infos verticalement */
+            gap: 10px;                /* Espace réduit entre éléments */
+        }
+    }
+</style>
 </head>
 <body>
- <div>
+ <div class="container" >
         <div>
             <img src="profil1.jpg" alt="Photo de Bilel AMDOUNI">
             <h1>Bilel AMDOUNI</h1>
